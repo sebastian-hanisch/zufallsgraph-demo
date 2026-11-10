@@ -14,7 +14,7 @@ Ein kleines Netz mit 60 Knoten lässt sich Kante für Kante wachsen. `networkx` 
 ## Warum dieses Problem
 
 Ein Zufallsnetz ist das einfachste Modell eines Netzes ohne Struktur. Dass es trotzdem einen **Phasenübergang** hat, ist der Grundstein der Netzwissenschaft: Unterhalb eines mittleren Grades von 1 bleiben nur kleine Inseln, darüber enthält eine Riesenkomponente einen festen Anteil aller Knoten.
-Die Frage der Demo: **Wo genau liegt die Schwelle, wie gut trägt die Theorie für endlich große Netze, und was bedeutet „zusammenhängend“?**
+Die Frage der Demo: **Wo genau liegt die Schwelle, wie weit reicht die Theorie für endlich große Netze, und was bedeutet „zusammenhängend“?**
 
 ## Modell
 

@@ -1,5 +1,5 @@
 """Presets: Vollständigkeit, gültige Werte, Standard-Preset = Standardeinstellungen, jedes Preset ändert mehr als einen Regler gegenüber dem Standard
-oder liegt nicht auf einem Rand; die Beschreibungen sagen nichts, was die Rechnung nicht trägt."""
+oder liegt nicht auf einem Rand; die Beschreibungen sagen nichts, was die Rechnung nicht belegt."""
 
 import zgr_constants as C
 import zgr_evaluation as ev
