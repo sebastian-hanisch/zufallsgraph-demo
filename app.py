@@ -219,7 +219,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Alle Paare gleich wahrscheinlich** | Echte Netze haben Hubs und Gemeinschaften: bei vorgegebenen Graden bestimmt das Verhältnis aus mittlerem Quadrat und Mittelwert der Grade die Schwelle, nicht der mittlere Grad allein. | Konfigurationsmodell (Folgestück) |
+| **Alle Paare gleich wahrscheinlich** | Echte Netze haben Hubs und Communities: bei vorgegebenen Graden bestimmt das Verhältnis aus mittlerem Quadrat und Mittelwert der Grade die Schwelle, nicht der mittlere Grad allein. | Konfigurationsmodell (Folgestück) |
 | **Keine Nachbarschaft, kein Raum** | Straßennetze verbinden Nachbarn, Zufallsnetze verbinden beliebige Paare: als Modell eines Straßennetzes taugt ein Zufallsnetz nicht. | Netze im Raum (Folgestück) |
 | **Große Netze (n → ∞)** | Bei kleinen Netzen ist die Schwelle verschmiert und die Theorie trifft nur grob; die Messreihen oben zeigen, wie stark. | diese Demo |
 | **Kein Wachstumsmechanismus** | Die Kanten entstehen alle gleichzeitig und unabhängig; erklärt wird nicht, woher Hubs kommen. | Wachstumsmodelle (Folgestück) |
@@ -273,7 +273,7 @@ unterhalb der Schwelle also $\chi = 1/(1-c)$; sie divergiert bei $c \to 1$. Die 
 
 $$P(\text{zusammenhängend}) \to e^{-e^{-x}}$$
 
-verbunden (Grenzwert für $n \to \infty$).
+zusammenhängend (Grenzwert für $n \to \infty$).
 
 **Kritischer Punkt.** Bei $c = 1$ ist die größte Komponente von der Größenordnung $n^{2/3}$, nicht ein fester Anteil von $n$.
 

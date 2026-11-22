@@ -39,5 +39,5 @@ PRESET_HELP = {
     "Unterkritisch (c = 0,5)": "Im Mittel 0,5 Kanten je Knoten: nur kleine Inseln, die größte Komponente wächst höchstens langsam mit n.",
     "Am kritischen Punkt (c = 1)": "Genau auf der Schwelle: die größte Komponente ist weder winzig noch ein fester Anteil und wächst etwa wie n hoch zwei Drittel.",
     "Kleines Netz knapp darüber": "300 Knoten bei c = 1,2: bei endlicher Größe ist die Schwelle verschmiert, die Riesenkomponente streut stark von Netz zu Netz.",
-    "Nahe am Zusammenhang (c = ln n + 1)": "2 000 Knoten mit mittlerem Grad ln n + 1: bis auf einzelne Inseln ist das Netz verbunden, nach der Theorie ganz verbunden mit rund 69 % Wahrscheinlichkeit.",
+    "Nahe am Zusammenhang (c = ln n + 1)": "2 000 Knoten mit mittlerem Grad ln n + 1: bis auf einzelne Inseln ist das Netz zusammenhängend, nach der Theorie ganz zusammenhängend mit rund 69 % Wahrscheinlichkeit.",
 }
