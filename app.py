@@ -219,7 +219,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **Alle Paare gleich wahrscheinlich** | Echte Netze haben Hubs und Communities: bei vorgegebenen Graden bestimmt das Verhältnis aus mittlerem Quadrat und Mittelwert der Grade die Schwelle, nicht der mittlere Grad allein. | Konfigurationsmodell (Folgestück) |
+| **Alle Paare gleich wahrscheinlich** | Echte Netze haben Hubs und Communities: bei vorgegebenen Graden bestimmt das Verhältnis aus mittlerem Quadrat und Mittelwert der Grade die Schwelle, nicht der mittlere Grad allein: eine große Komponente entsteht über 2 (Cohen u. a. 2000, wenn Schleifen vernachlässigt werden können). | Konfigurationsmodell (Folgestück) |
 | **Keine Nachbarschaft, kein Raum** | Straßennetze verbinden Nachbarn, Zufallsnetze verbinden beliebige Paare: als Modell eines Straßennetzes taugt ein Zufallsnetz nicht. | Netze im Raum (Folgestück) |
 | **Große Netze (n → ∞)** | Bei kleinen Netzen ist die Schwelle verschmiert und die Theorie trifft nur grob; die Messreihen oben zeigen, wie stark. | diese Demo |
 | **Kein Wachstumsmechanismus** | Die Kanten entstehen alle gleichzeitig und unabhängig; erklärt wird nicht, woher Hubs kommen. | Wachstumsmodelle (Folgestück) |
@@ -249,16 +249,6 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben sind $n$ Knoten; jede der $\binom{n}{2}$ möglichen Kanten kommt unabhängig mit Wahrscheinlichkeit $p$ vor. Gesucht: wie groß die größte Komponente wird, wenn der mittlere Grad $c$ wächst.
-
-| Symbol | Bedeutung |
-|---|---|
-| $n$ | Zahl der Knoten |
-| $p$ | Wahrscheinlichkeit je möglicher Kante, hier $p = c / (n-1)$ |
-| $c$ | erwarteter mittlerer Grad |
-| $S$ | Anteil der Knoten in der Riesenkomponente (Grenzwert für $n \to \infty$) |
-| $\chi$ | größen-gewichtete mittlere Größe der kleineren Komponenten |
-
 **Riesenkomponente.** Für $c \le 1$ ist $S = 0$; für $c > 1$ ist $S$ die positive Lösung von
 
 $$S = 1 - e^{-cS}.$$
@@ -279,7 +269,7 @@ zusammenhängend (Grenzwert für $n \to \infty$).
 
 **Verfahren.** Union-Find mit Pfadhalbierung und Vereinigung nach Größe; die Kanten werden als gleichverteilte Teilmenge aller Paare gezogen (Zahl binomialverteilt).
 
-**Literatur** (aus dem Gedächtnis, nicht im Original geprüft): Erdős und Rényi, *On the evolution of random graphs*, Publ. Math. Inst. Hung. Acad. Sci. 5 (1960); Bollobás, *Random Graphs*, 2. Auflage, Cambridge University Press 2001.
+**Literatur.** P. Erdős und A. Rényi, *On the evolution of random graphs*, Publ. Math. Inst. Hung. Acad. Sci. 5 (1960), 17–61 (Modell mit fester Kantenzahl; bei mittlerem Grad 1 springt die größte Komponente von der Größenordnung $\log n$ über $n^{2/3}$ auf $n$); R. van der Hofstad, *Random Graphs and Complex Networks*, Band 1, Sätze 3.1, 3.5, 4.8, 4.15, 5.1 und 5.11 (Modell mit $p = c/n$).
         """
     )
 

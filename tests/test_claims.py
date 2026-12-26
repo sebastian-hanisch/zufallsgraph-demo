@@ -4,6 +4,7 @@ Die Zufallszahlen eines numpy-Generators sind über Versionen nicht stabil: die 
 Die Theoriewerte und die Zählung am Orakel sind exakt."""
 
 import math
+from statistics import median
 
 import pytest
 
@@ -57,6 +58,24 @@ def test_the_threshold_is_blurred_at_finite_size(curve):
     assert curve[0.2]["chi"] == pytest.approx(1.22, abs=0.1) and curve[4.0]["chi"] == pytest.approx(1.06, abs=0.1)
     assert 4.5 < curve[1.0]["chi"] < 11 and 10 < curve[1.1]["chi"] < 13
     assert curve[1.1]["chi"] > curve[1.0]["chi"] > curve[0.8]["chi"] > curve[0.4]["chi"]  # unterhalb der Schwelle steigt sie bis zum Übergang
+
+
+def test_the_figures_over_400_plans():
+    runs = {c: [ev.analyse(ev.Settings(2000, c, s)) for s in range(100000, 100400)] for c in (0.8, 0.9, 1.0, 1.1)}
+    giant = {c: median(r.giant for r in rs) for c, rs in runs.items()}
+    chi = {c: median(r.mean_finite for r in rs) for c, rs in runs.items()}
+    assert chi[0.8] == pytest.approx(3.8, abs=0.2) and chi[0.9] == pytest.approx(5.3, abs=0.4) and chi[1.1] == pytest.approx(8.8, abs=0.8)
+    assert giant[0.9] == pytest.approx(0.031, abs=0.005) and giant[1.0] == pytest.approx(0.0605, abs=0.008) and giant[1.1] == pytest.approx(0.155, abs=0.015)
+    assert sum(r.mean_finite for r in runs[1.1]) / 400 == pytest.approx(10.1, abs=0.8)
+    big = [r.giant for r in runs[1.1]]
+    groups = [median(big[i:i + 5]) for i in range(0, 400, 5)]
+    assert len(groups) == 80 and min(groups) == pytest.approx(0.078, abs=0.03) and max(groups) == pytest.approx(0.26, abs=0.04)
+
+
+def test_the_figures_over_1500_seeds_at_n_100():
+    for x, share in ((0, 0.421), (1, 0.745)):
+        ok = sum(ev.analyse(ev.Settings(100, math.log(100) + x, 100000 + r)).connected for r in range(1500))
+        assert ok / 1500 == pytest.approx(share, abs=0.03) and ok / 1500 - A.connectivity_theory(100, math.log(100) + x) > 0.03
 
 
 def test_finite_size_smears_the_threshold(finite):
